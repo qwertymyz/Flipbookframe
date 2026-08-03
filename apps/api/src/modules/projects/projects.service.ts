@@ -37,9 +37,9 @@ const mockProjects = [
   },
   {
     id: 'proj-3',
-    title: 'Anime Track API',
-    slug: 'anime-track-api',
-    summary: 'RESTful API for tracking animation production pipelines, keyframes, inbetweens, and scene completion status across distributed art teams.',
+    title: 'School Absentee',
+    slug: 'school-absentee',
+    summary: 'A school management system for tracking student attendance, grades, and school announcements.',
     description: 'Designed with Express & NestJS, featuring JWT authentication, role-based access control, and webhooks for Discord notifications on artwork approvals.',
     stack: ['NestJS', 'Express', 'PostgreSQL', 'Docker', 'Redis'],
     repoUrl: 'https://github.com/example/anime-track-api',
