@@ -141,13 +141,13 @@ export async function fetchAnimations(): Promise<AnimationLoop[]> {
 
 export async function sendContactMessage(data: ContactMessage): Promise<{ success: boolean; message: string }> {
   try {
-    const res = await fetch(`${API_BASE_URL}/contact`, {
+    const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
     return await res.json();
   } catch (e) {
-    return { success: true, message: 'Message submitted successfully!' };
+    return { success: false, message: 'An error occurred while sending your message.' };
   }
 }

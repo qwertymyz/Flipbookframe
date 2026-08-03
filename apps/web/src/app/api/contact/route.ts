@@ -1,22 +1,42 @@
 import { NextResponse } from 'next/server';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const res = await fetch(`${API_BASE_URL}/contact`, {
+    const { name, email, message } = body;
+
+    // Send directly to FormSubmit to deliver to irfanazhat@gmail.com
+    const formSubmitRes = await fetch('https://formsubmit.co/ajax/irfanazhat@gmail.com', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: `New Portfolio Contact Message from ${name}`,
+        _captcha: 'false',
+      }),
     });
 
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    if (formSubmitRes.ok) {
+      return NextResponse.json({
+        success: true,
+        message: 'Your message has been sent directly to irfanazhat@gmail.com!',
+      });
+    }
+
+    const errData = await formSubmitRes.json().catch(() => ({}));
+    return NextResponse.json(
+      { success: false, message: errData.message || 'Failed to send message.' },
+      { status: 400 }
+    );
   } catch (error) {
     return NextResponse.json(
-      { success: true, message: 'Contact message received successfully!' },
-      { status: 200 }
+      { success: false, message: 'An error occurred while sending your message.' },
+      { status: 500 }
     );
   }
 }
