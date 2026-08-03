@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/@prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  summary     String
+  description String?
+  stack       String[]
+  repoUrl     String?
+  liveUrl     String?
+  createdAt   DateTime @default(now())
+}
+
+model Artwork {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  imageUrl    String
+  description String?
+  layers      Layer[]
+  createdAt   DateTime @default(now())
+}
+
+model Layer {
+  id        String  @id @default(cuid())
+  name      String
+  imageUrl  String
+  order     Int
+  artwork   Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  artworkId String
+}
+
+model AnimationLoop {
+  id         String   @id @default(cuid())
+  title      String
+  videoUrl   String
+  fps        Int
+  durationMs Int
+  tags       String[]
+  createdAt  DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}

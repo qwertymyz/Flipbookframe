@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Override default flat grays with Deep Plum scale for artistic warmth */
+  --color-neutral-50: #fcf9fc;
+  --color-neutral-100: #f5edf4;
+  --color-neutral-200: #ead6e6;
+  --color-neutral-300: #d9b4d3;
+  --color-neutral-400: #c28cbd;
+  --color-neutral-500: #a765a2;
+  --color-neutral-600: #8a4884;
+  --color-neutral-700: #72386c;
+  --color-neutral-800: #5e3059;
+  --color-neutral-900: #4f2b4c;
+  --color-neutral-950: #31152f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@keyframes gradient-xy {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* Richer, less blinding pastel gradient for light mode */
+  background: linear-gradient(-45deg, #c7d2fe, #fbcfe8, #fed7aa, #99f6e4);
+  background-size: 400% 400%;
+  animation: gradient-xy 15s ease infinite;
+  transition: background-color 0.5s ease;
+}
+
+.dark body {
+  background: linear-gradient(-45deg, #1e1b4b, #31103f, #170d24, #081b29);
+  background-size: 400% 400%;
+  animation: gradient-xy 15s ease infinite;
+}

@@ -1,0 +1,80 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../../prisma/prisma.service';
+
+export interface ProjectDto {
+  id?: string;
+  title: string;
+  slug: string;
+  summary: string;
+  description?: string;
+  stack: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+}
+
+const mockProjects = [
+  {
+    id: 'proj-1',
+    title: 'Kuliner 24 jam',
+    slug: 'kuliner24jam',
+    summary: 'Sistem Kasir Kuliner adalah aplikasi fullstack yang dikembangkan sebagai proyek Uji Kompetensi Keahlian (UKL). Sistem ini dirancang untuk memfasilitasi operasional restoran/kafe dengan dua hak akses utama yaitu kasir dan admin',
+    description: 'LayerVault is an open-source CMS built specifically for digital illustrators who want to showcase the anatomy of their artwork. Built with NestJS microservices and a Next.js App Router frontend.',
+    stack: ['NestJS', 'PostgreSQL', 'Next.js', 'Prisma', 'TypeScript'],
+    repoUrl: 'https://github.com/qwertymyz/Kuliner_UKL',
+    liveUrl: 'https://layervault-demo.vercel.app',
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'proj-2',
+    title: 'Flipbook Engine',
+    slug: 'flipbook-engine',
+    summary: 'Custom HTML5 Canvas & WebGL animation previewer designed to load exported FlipaClip image sequences with onion-skinning and variable FPS controls.',
+    description: 'An interactive 2D animation playback engine that provides frame-by-frame scrubbing, onion skin overlaying, and real-time playback speed control in the browser.',
+    stack: ['TypeScript', 'HTML5 Canvas', 'React', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/example/flipbook-engine',
+    liveUrl: 'https://flipbook-engine.vercel.app',
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'proj-3',
+    title: 'Anime Track API',
+    slug: 'anime-track-api',
+    summary: 'RESTful API for tracking animation production pipelines, keyframes, inbetweens, and scene completion status across distributed art teams.',
+    description: 'Designed with Express & NestJS, featuring JWT authentication, role-based access control, and webhooks for Discord notifications on artwork approvals.',
+    stack: ['NestJS', 'Express', 'PostgreSQL', 'Docker', 'Redis'],
+    repoUrl: 'https://github.com/example/anime-track-api',
+    liveUrl: 'https://api-anime-track.render.com',
+    createdAt: new Date().toISOString(),
+  },
+];
+
+@Injectable()
+export class ProjectsService {
+  constructor(private prisma: PrismaService) {}
+
+  async findAll() {
+    if (this.prisma.isConnected && this.prisma.project) {
+      try {
+        const dbProjects = await this.prisma.project.findMany({
+          orderBy: { createdAt: 'desc' },
+        });
+        if (dbProjects.length > 0) return dbProjects;
+      } catch (e) {
+        // Fall back to mock
+      }
+    }
+    return mockProjects;
+  }
+
+  async findOneBySlug(slug: string) {
+    if (this.prisma.isConnected && this.prisma.project) {
+      try {
+        const project = await this.prisma.project.findUnique({ where: { slug } });
+        if (project) return project;
+      } catch (e) {
+        // Fall back
+      }
+    }
+    return mockProjects.find((p) => p.slug === slug) || mockProjects[0];
+  }
+}

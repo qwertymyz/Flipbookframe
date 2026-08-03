@@ -1,0 +1,15 @@
+{
+  "name": "@digital-flipbook-frame/shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript interfaces for Digital Flipbook & Frame",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc"
+  },
+  "license": "ISC"
+}
