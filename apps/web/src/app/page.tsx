@@ -60,7 +60,8 @@ export default async function Home() {
           </div>
 
           <LayerToggleViewer
-            title={artworks[0]?.title || "Cyberpunk Metropolis"}
+            title={artworks[0]?.title || "Andra Laut & Kaniraras Valeska"}
+            imageUrl={artworks[0]?.imageUrl}
             layers={artworks[0]?.layers}
           />
         </div>
