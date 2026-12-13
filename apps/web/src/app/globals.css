@@ -45,15 +45,24 @@
 body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  /* Warm Gallery & Watercolor Paper palette for light mode */
-  background: linear-gradient(-45deg, #fdfaf5, #f6ece1, #f3e5ec, #e9eff2);
-  background-size: 400% 400%;
-  animation: gradient-xy 18s ease infinite;
-  transition: background-color 0.5s ease, color 0.3s ease;
+  /* Animator's Lightbox & Blueprint — Warm Sketchbook Paper (Light Mode) */
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.12), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(244, 63, 94, 0.1), transparent 45%),
+    radial-gradient(rgba(79, 43, 76, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+  transition: background-color 0.4s ease, color 0.3s ease;
 }
 
 .dark body {
-  background: linear-gradient(-45deg, #1e1b4b, #31103f, #170d24, #081b29);
-  background-size: 400% 400%;
-  animation: gradient-xy 15s ease infinite;
+  /* Animator's Lightbox & Blueprint — Deep Blueprint Slate (Dark Mode) */
+  background-color: #0d1017;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.12), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12), transparent 45%),
+    radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
 }
