@@ -91,7 +91,7 @@ const mockAnimations: AnimationLoop[] = [
 
 export async function fetchProjects(): Promise<Project[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/projects`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE_URL}/projects`, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
@@ -101,7 +101,7 @@ export async function fetchProjects(): Promise<Project[]> {
 
 export async function fetchProjectBySlug(slug: string): Promise<Project | null> {
   try {
-    const res = await fetch(`${API_BASE_URL}/projects/${slug}`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE_URL}/projects/${slug}`, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
@@ -111,7 +111,7 @@ export async function fetchProjectBySlug(slug: string): Promise<Project | null> 
 
 export async function fetchArtworks(): Promise<Artwork[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/artworks`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE_URL}/artworks`, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
@@ -121,7 +121,7 @@ export async function fetchArtworks(): Promise<Artwork[]> {
 
 export async function fetchArtworkBySlug(slug: string): Promise<Artwork | null> {
   try {
-    const res = await fetch(`${API_BASE_URL}/artworks/${slug}`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE_URL}/artworks/${slug}`, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
@@ -131,7 +131,7 @@ export async function fetchArtworkBySlug(slug: string): Promise<Artwork | null> 
 
 export async function fetchAnimations(): Promise<AnimationLoop[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/animations`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE_URL}/animations`, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
