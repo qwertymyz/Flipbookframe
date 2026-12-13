@@ -18,11 +18,42 @@ const mockArtworks = [
     description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
     createdAt: new Date().toISOString(),
   },
+  {
+    id: 'art-3',
+    title: 'Character Concept 2',
+    slug: 'character-concept-3',
+    imageUrl: '/drawings/IMG_5881.png',
+    description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'art-4',
+    title: 'Character Concept 2',
+    slug: 'character-concept-4',
+    imageUrl: '/drawings/IMG_5882.png',
+    description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
+    createdAt: new Date().toISOString(),
+  }, {
+    id: 'art-5',
+    title: 'Character Concept 2',
+    slug: 'character-concept-5',
+    imageUrl: '/drawings/IMG_5883.png',
+    description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'art-6',
+    title: 'Character Concept 2',
+    slug: 'character-concept-6',
+    imageUrl: '/drawings/IMG_5884.png',
+    description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
+    createdAt: new Date().toISOString(),
+  },
 ];
 
 @Injectable()
 export class ArtworksService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   async findAll() {
     if (this.prisma.isConnected && this.prisma.artwork) {
