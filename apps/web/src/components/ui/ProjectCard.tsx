@@ -20,7 +20,9 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project = demoProject }: ProjectCardProps) {
   return (
-    <div className="flex h-full flex-col justify-between rounded-3xl border border-neutral-200/50 bg-white/70 backdrop-blur-md p-6 shadow-xl shadow-cyan-500/5 transition-all hover:shadow-2xl hover:shadow-amber-500/10 dark:border-neutral-800/50 dark:bg-neutral-900/60">
+    <div className="relative flex h-full flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white/80 backdrop-blur-md p-6 shadow-xl shadow-amber-500/5 transition-all hover:border-amber-400/50 hover:shadow-2xl hover:shadow-amber-500/10 dark:border-neutral-800/80 dark:bg-neutral-900/70 dark:hover:border-amber-500/40">
+      <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-3 font-mono text-[10px] text-neutral-300 dark:text-neutral-700">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-3 font-mono text-[10px] text-neutral-300 dark:text-neutral-700">+</span>
       <div>
         <div className="flex items-center justify-between">
           <h3 className="font-display text-xl font-bold text-neutral-900 dark:text-white">
@@ -38,7 +40,7 @@ export default function ProjectCard({ project = demoProject }: ProjectCardProps)
           {project.stack.map((s) => (
             <span
               key={s}
-              className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
+              className="rounded-md border border-neutral-200/70 bg-neutral-50/90 px-2.5 py-1 font-mono text-[11px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-800/80 dark:text-neutral-300"
             >
               {s}
             </span>

@@ -6,14 +6,6 @@ import { Sparkles, ArrowRight, Film } from "lucide-react";
 export default function Hero() {
   return (
     <section className="relative flex min-h-[85vh] items-center overflow-hidden px-6 py-16 transition-colors duration-500">
-      <div
-        className="pointer-events-none absolute inset-0 text-neutral-900 opacity-5 dark:text-white"
-        style={{
-          backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-2">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-4 py-1.5 text-xs font-medium tracking-wide text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
@@ -50,11 +42,11 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+          <div className="mt-10 flex flex-wrap gap-2">
             {["React", "Next.js", "NestJS", "PostgreSQL", "TypeScript", "Tailwind", "FlipaClip", "MediBang"].map((t) => (
               <span
                 key={t}
-                className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-600"
+                className="rounded-md border border-neutral-200/80 bg-white/70 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wide text-neutral-600 shadow-xs backdrop-blur-xs dark:border-neutral-800 dark:bg-neutral-900/70 dark:text-neutral-300"
               >
                 {t}
               </span>
