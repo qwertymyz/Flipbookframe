@@ -63,7 +63,7 @@ export default async function ArtPage() {
                   {art.title} &rarr;
                 </Link>
               </div>
-              <LayerToggleViewer title={art.title} layers={art.layers} />
+              <LayerToggleViewer title={art.title} imageUrl={art.imageUrl} layers={art.layers} />
             </div>
           ))}
         </div>

@@ -44,7 +44,7 @@ export default async function SingleArtworkPage({ params }: ArtworkPageProps) {
         </p>
       </div>
 
-      <LayerToggleViewer title={artwork.title} layers={artwork.layers} />
+      <LayerToggleViewer title={artwork.title} imageUrl={artwork.imageUrl} layers={artwork.layers} />
     </div>
   );
 }
