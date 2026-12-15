@@ -1,5 +1,14 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+
+const withLayers = (artworkId: string, items: [string, string][]) =>
+  items.map(([name, imageUrl], i) => ({
+    id: `${artworkId}-layer-${i + 1}`,
+    name,
+    imageUrl,
+    order: i + 1,
+    artworkId,
+  }));
 
 const mockArtworks = [
   {
@@ -9,6 +18,12 @@ const mockArtworks = [
     imageUrl: '/drawings/fullrender.png',
     description: 'A 2D digital character illustration featuring Andra Laut and Kaniraras Valeska.',
     createdAt: new Date().toISOString(),
+    layers: withLayers('art-1', [
+      ['Sketch', '/drawings/onlysketch.png'],
+      ['Flat Colors', '/drawings/flatcolors.png'],
+      ['Characters Only', '/drawings/withoutbackground.png'],
+      ['Full Render', '/drawings/fullrender.png'],
+    ]),
   },
   {
     id: 'art-2',
@@ -17,6 +32,11 @@ const mockArtworks = [
     imageUrl: '/drawings/fullrender2.png',
     description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
     createdAt: new Date().toISOString(),
+    layers: withLayers('art-2', [
+      ['Sketch', '/drawings/onlysketch2.png'],
+      ['Flat Colors', '/drawings/flatcolors2.png'],
+      ['Full Render', '/drawings/fullrender2.png'],
+    ]),
   },
   {
     id: 'art-3',
@@ -25,6 +45,7 @@ const mockArtworks = [
     imageUrl: '/drawings/IMG_5881.PNG',
     description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
     createdAt: new Date().toISOString(),
+    layers: [],
   },
   {
     id: 'art-4',
@@ -33,6 +54,7 @@ const mockArtworks = [
     imageUrl: '/drawings/IMG_5882.PNG',
     description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
     createdAt: new Date().toISOString(),
+    layers: [],
   },
   {
     id: 'art-5',
@@ -41,6 +63,7 @@ const mockArtworks = [
     imageUrl: '/drawings/IMG_5883.PNG',
     description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
     createdAt: new Date().toISOString(),
+    layers: [],
   },
   {
     id: 'art-6',
@@ -49,6 +72,7 @@ const mockArtworks = [
     imageUrl: '/drawings/IMG_5884.PNG',
     description: '2D digital character drawing and illustration concept created in MediBang for the FlipaClip animation series.',
     createdAt: new Date().toISOString(),
+    layers: [],
   },
 ];
 
@@ -61,6 +85,7 @@ export class ArtworksService {
       try {
         const dbArtworks = await this.prisma.artwork.findMany({
           orderBy: { createdAt: 'desc' },
+          include: { layers: { orderBy: { order: 'asc' } } },
         });
         if (dbArtworks.length > 0) return dbArtworks;
       } catch (e) {
@@ -75,12 +100,15 @@ export class ArtworksService {
       try {
         const artwork = await this.prisma.artwork.findUnique({
           where: { slug },
+          include: { layers: { orderBy: { order: 'asc' } } },
         });
         if (artwork) return artwork;
       } catch (e) {
         // Fall back
       }
     }
-    return mockArtworks.find((a) => a.slug === slug) || mockArtworks[0];
+    const mock = mockArtworks.find((a) => a.slug === slug);
+    if (!mock) throw new NotFoundException(`Artwork "${slug}" not found`);
+    return mock;
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 
 export interface ProjectDto {
@@ -75,6 +75,8 @@ export class ProjectsService {
         // Fall back
       }
     }
-    return mockProjects.find((p) => p.slug === slug) || mockProjects[0];
+    const mock = mockProjects.find((p) => p.slug === slug);
+    if (!mock) throw new NotFoundException(`Project "${slug}" not found`);
+    return mock;
   }
 }

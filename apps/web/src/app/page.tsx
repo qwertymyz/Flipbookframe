@@ -44,12 +44,12 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Interactive MediBang Frame Showcase */}
+      {/* Interactive Frame Showcase */}
       <section id="art" className="bg-neutral-50 px-6 py-20 dark:bg-neutral-900/50 border-t border-b border-neutral-200/60 dark:border-neutral-800">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">
-              <Palette size={16} /> Digital Frame (MediBang Paint)
+              <Palette size={16} /> Digital Frame
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-neutral-900 dark:text-white md:text-4xl">
               Interactive Layer Anatomy
@@ -72,7 +72,7 @@ export default async function Home() {
         <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">
-              <Film size={16} /> Digital Flipbook (FlipaClip)
+              <Film size={16} /> Digital Flipbook
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-neutral-900 dark:text-white md:text-4xl">
               Frame-by-Frame Motion

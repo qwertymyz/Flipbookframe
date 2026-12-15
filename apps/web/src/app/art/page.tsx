@@ -23,16 +23,15 @@ export default async function ArtPage() {
           The Gallery &amp; Flipbook
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">
-          Explore multi-layered illustrations drawn in MediBang Paint and frame-by-frame 2D animation loops crafted in FlipaClip.
+          Explore illustrations and frame-by-frame 2D animation loops.
         </p>
       </div>
 
-      {/* FlipaClip Animations Section */}
       <section className="mb-20">
         <div className="mb-6 flex items-center gap-2">
           <Film className="text-amber-500" size={24} />
           <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white">
-            FlipaClip 2D Animation Loops
+            Animation Loops
           </h2>
         </div>
 
@@ -48,11 +47,11 @@ export default async function ArtPage() {
         <div className="mb-6 flex items-center gap-2">
           <Palette className="text-amber-500" size={24} />
           <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white">
-            MediBang Layer Anatomy Viewers
+            Layer Anatomy Viewers
           </h2>
         </div>
 
-        <div className="space-y-12">
+        <div className="grid gap-8 grid-cols-2">
           {artworks.map((art) => (
             <div key={art.id} className="space-y-4">
               <div className="flex items-center justify-between">
