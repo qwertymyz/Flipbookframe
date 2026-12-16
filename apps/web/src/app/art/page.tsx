@@ -51,7 +51,7 @@ export default async function ArtPage() {
           </h2>
         </div>
 
-        <div className="grid gap-8 grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           {artworks.map((art) => (
             <div key={art.id} className="space-y-4">
               <div className="flex items-center justify-between">
