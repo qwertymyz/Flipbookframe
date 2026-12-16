@@ -34,7 +34,7 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
         <ArrowLeft size={16} /> Back to Projects
       </Link>
 
-      <div className="rounded-3xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="rounded-3xl border border-neutral-200 bg-white p-8 transition-colors hover:border-amber-400/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-amber-500/40">
         <h1 className="font-display text-4xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
           {project.title}
         </h1>
@@ -81,7 +81,7 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
         </div>
       </div>
 
-      <div className="mt-10 space-y-8 rounded-3xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="mt-10 space-y-8 rounded-3xl border border-neutral-200 bg-white p-8 transition-colors hover:border-amber-400/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-amber-500/40">
         <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white">
           System Overview &amp; Architecture
         </h2>

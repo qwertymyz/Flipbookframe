@@ -49,7 +49,7 @@ export default function LayerToggleViewer({
   };
 
   return (
-    <div className="rounded-3xl border border-neutral-200/50 bg-white/70 backdrop-blur-md p-6 shadow-xl shadow-amber-500/5 dark:border-neutral-800/50 dark:bg-neutral-900/60 transition-all hover:shadow-2xl hover:shadow-fuchsia-500/10">
+    <div className="rounded-3xl border border-neutral-200/50 bg-white/70 backdrop-blur-md p-6 shadow-xl shadow-amber-500/5 dark:border-neutral-800/50 dark:bg-neutral-900/60 transition-all motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-fuchsia-500/10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Layers className="text-amber-500" size={20} />

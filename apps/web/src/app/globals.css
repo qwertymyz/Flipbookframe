@@ -66,3 +66,86 @@ body {
   background-size: 100% 100%, 100% 100%, 24px 24px;
   background-attachment: fixed;
 }
+
+/* ------------------------------------------------------------------
+   Page entrance transition (used by app/{projects,art,contact}/template.tsx)
+   - each top-level block of the page slides up + fades in, one after another
+   - cards inside a grid then fade in one by one
+   `backwards` (not `both`) so nothing is left applied after it finishes,
+   which keeps hover transforms on cards working.
+   ------------------------------------------------------------------ */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes page-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.page-enter > * > * {
+  animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.page-enter > * > *:nth-child(2) { animation-delay: 0.08s; }
+.page-enter > * > *:nth-child(3) { animation-delay: 0.16s; }
+.page-enter > * > *:nth-child(4) { animation-delay: 0.24s; }
+.page-enter > * > *:nth-child(n + 5) { animation-delay: 0.32s; }
+
+.page-enter .grid > * {
+  animation: page-fade 0.5s ease-out backwards;
+  animation-delay: 0.2s;
+}
+.page-enter .grid > *:nth-child(2) { animation-delay: 0.27s; }
+.page-enter .grid > *:nth-child(3) { animation-delay: 0.34s; }
+.page-enter .grid > *:nth-child(4) { animation-delay: 0.41s; }
+.page-enter .grid > *:nth-child(5) { animation-delay: 0.48s; }
+.page-enter .grid > *:nth-child(n + 6) { animation-delay: 0.55s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter > * > *,
+  .page-enter .grid > * {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Home page entrance (app/page.tsx -> .home-enter, Hero -> .hero-enter)
+   - hero: text lines rise in one after another, then the lightbox frame
+     slides in from the side
+   - sections below the hero reveal as they scroll into view
+     (CSS scroll-driven animation; browsers without support simply show
+     them normally)
+   ------------------------------------------------------------------ */
+@keyframes hero-frame-in {
+  from { opacity: 0; transform: translateX(28px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-enter > div:first-child > * {
+  animation: page-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero-enter > div:first-child > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-enter > div:first-child > *:nth-child(2) { animation-delay: 0.13s; }
+.hero-enter > div:first-child > *:nth-child(3) { animation-delay: 0.21s; }
+.hero-enter > div:first-child > *:nth-child(4) { animation-delay: 0.29s; }
+.hero-enter > div:first-child > *:nth-child(n + 5) { animation-delay: 0.37s; }
+.hero-enter > div:last-child {
+  animation: hero-frame-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+}
+
+@supports (animation-timeline: view()) {
+  .home-enter > section + section {
+    animation: page-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter > div:first-child > *,
+  .hero-enter > div:last-child,
+  .home-enter > section + section {
+    animation: none;
+  }
+}

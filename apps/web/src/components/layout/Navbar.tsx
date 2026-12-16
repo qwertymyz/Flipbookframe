@@ -29,7 +29,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-8">
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => {
               const active = isActive(l.href);
               return (
@@ -37,13 +37,20 @@ export default function Navbar() {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`border-b-2 pb-0.5 text-sm font-medium transition-colors hover:text-amber-500 ${
+                    className={`group relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-amber-500/10 hover:text-amber-500 ${
                       active
-                        ? "border-amber-500 text-amber-500"
-                        : "border-transparent text-neutral-700 dark:text-neutral-300"
+                        ? "bg-amber-500/10 text-amber-500"
+                        : "text-neutral-700 dark:text-neutral-300"
                     }`}
                   >
                     {l.label}
+                    {/* underline slides in on hover; stays on for the current route */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-4 bottom-1 h-0.5 origin-left rounded-full bg-amber-500 transition-transform duration-300 motion-reduce:transition-none ${
+                        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
                   </Link>
                 </li>
               );
@@ -80,10 +87,10 @@ export default function Navbar() {
                   href={l.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`block rounded-full px-4 py-2.5 text-sm font-medium ${
+                  className={`block rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                     active
                       ? "bg-amber-500/10 text-amber-500"
-                      : "text-neutral-700 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-900"
+                      : "text-neutral-700 hover:bg-amber-500/10 hover:text-amber-500 dark:text-neutral-200"
                   }`}
                 >
                   {l.label}

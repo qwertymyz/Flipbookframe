@@ -12,7 +12,7 @@ export default async function Home() {
   const animations = await fetchAnimations();
 
   return (
-    <div>
+    <div className="home-enter">
       <Hero />
 
       {/* Featured Projects Section */}

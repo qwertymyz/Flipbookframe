@@ -6,7 +6,7 @@ import { ArrowRight, Film, Crosshair } from "lucide-react";
 export default function Hero() {
   return (
     <section className="relative flex min-h-[85vh] items-center overflow-hidden px-6 py-16 transition-colors duration-500">
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-2">
+      <div className="hero-enter relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-2">
         <div>
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             Developer &amp; 2D Animator

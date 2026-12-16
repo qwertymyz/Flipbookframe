@@ -20,7 +20,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project = demoProject }: ProjectCardProps) {
   return (
-    <div className="relative flex h-full flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white/80 backdrop-blur-md p-6 shadow-xl shadow-amber-500/5 transition-all hover:border-amber-400/50 hover:shadow-2xl hover:shadow-amber-500/10 dark:border-neutral-800/80 dark:bg-neutral-900/70 dark:hover:border-amber-500/40">
+    <div className="relative flex h-full flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white/80 backdrop-blur-md p-6 shadow-xl shadow-amber-500/5 transition-all motion-safe:hover:-translate-y-1 hover:border-amber-400/50 hover:shadow-2xl hover:shadow-amber-500/10 dark:border-neutral-800/80 dark:bg-neutral-900/70 dark:hover:border-amber-500/40">
       <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-3 font-mono text-[10px] text-neutral-300 dark:text-neutral-700">+</span>
       <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-3 font-mono text-[10px] text-neutral-300 dark:text-neutral-700">+</span>
       <div>
@@ -78,7 +78,7 @@ export default function ProjectCard({ project = demoProject }: ProjectCardProps)
 
         <Link
           href={`/projects/${project.slug}`}
-          className="text-xs font-medium text-amber-500 hover:underline"
+          className="inline-block text-xs font-medium text-amber-500 transition-transform hover:translate-x-1 hover:underline"
         >
           Case Study &rarr;
         </Link>

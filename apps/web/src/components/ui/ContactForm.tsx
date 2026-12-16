@@ -77,7 +77,7 @@ export default function ContactForm() {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="Jane Doe"
-            className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition-colors focus:border-amber-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:focus:border-amber-500"
+            className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition-colors hover:border-amber-400/60 focus:border-amber-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:focus:border-amber-500"
           />
         </div>
 
@@ -91,7 +91,7 @@ export default function ContactForm() {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="jane@example.com"
-            className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition-colors focus:border-amber-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:focus:border-amber-500"
+            className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition-colors hover:border-amber-400/60 focus:border-amber-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:focus:border-amber-500"
           />
         </div>
 
@@ -106,7 +106,7 @@ export default function ContactForm() {
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
             placeholder="Tell me about your project or animation idea..."
-            className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition-colors focus:border-amber-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:focus:border-amber-500"
+            className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition-colors hover:border-amber-400/60 focus:border-amber-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:focus:border-amber-500"
           />
         </div>
 
