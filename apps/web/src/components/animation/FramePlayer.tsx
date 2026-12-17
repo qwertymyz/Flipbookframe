@@ -134,8 +134,8 @@ export default function FramePlayer({
               key={s}
               onClick={() => setSpeed(s)}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${speed === s
-                  ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                  : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300"
+                ? "bg-neutral-900 text-white dark:bg-orange-400 dark:text-neutral-900"
+                : "bg-neutral-100 text-neutral-600 hover:bg-orange-400 dark:bg-neutral-800 dark:text-neutral-300"
                 }`}
             >
               {s}x
