@@ -37,7 +37,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/art"
-              className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white/80 px-5 py-2.5 text-sm font-semibold text-neutral-800 shadow-xs transition-colors hover:border-neutral-900 hover:bg-white dark:border-neutral-700 dark:bg-neutral-900/80 dark:text-neutral-100 dark:hover:border-neutral-400"
+              className="inline-flex items-center gap-2 rounded-lg border border-neutral-900/25 bg-white/80 px-5 py-2.5 text-sm font-medium text-neutral-900 transition-all duration-200 hover:border-purple-700 hover:bg-orange-400 hover:text-white dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-purple-400 dark:hover:bg-orange-400 dark:hover:text-white"
             >
               See My Art
               <Film size={15} />
