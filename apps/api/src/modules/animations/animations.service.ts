@@ -22,7 +22,7 @@ const mockAnimations = [
   },
   {
     id: 'anim-3',
-    title: 'Frame Loop 2',
+    title: 'Original Character',
     videoUrl: '/animations/originalcharacter.mp4',
     fps: 50,
     durationMs: 28120,
