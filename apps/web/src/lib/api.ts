@@ -120,7 +120,7 @@ const mockAnimations: AnimationLoop[] = [
   {
     id: 'anim-3',
     title: 'Frame Loop 2',
-    videoUrl: '/animations/frame2.mp4',
+    videoUrl: '/animations/originalcharacter.mp4',
     fps: 50,
     durationMs: 28120,
     tags: ['FlipaClip', '2D Frame-by-Frame', 'Animation'],
