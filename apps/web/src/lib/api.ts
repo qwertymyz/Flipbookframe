@@ -103,8 +103,8 @@ const mockAnimations: AnimationLoop[] = [
     id: 'anim-1',
     title: 'Michael & Paul',
     videoUrl: '/animations/michaelpaul.mp4',
-    fps: 12,
-    durationMs: 2000,
+    fps: 3,
+    durationMs: 15068,
     tags: ['FlipaClip', '2D Frame-by-Frame', 'Character', 'Michael Jackson'],
     createdAt: new Date().toISOString(),
   },
@@ -112,8 +112,8 @@ const mockAnimations: AnimationLoop[] = [
     id: 'anim-2',
     title: 'Go Away Weezer',
     videoUrl: '/animations/goawayweezer.mp4',
-    fps: 24,
-    durationMs: 3000,
+    fps: 30,
+    durationMs: 32971,
     tags: ['FlipaClip', 'Animation', 'Frame-by-Frame'],
     createdAt: new Date().toISOString(),
   },
@@ -121,8 +121,8 @@ const mockAnimations: AnimationLoop[] = [
     id: 'anim-3',
     title: 'Frame Loop 2',
     videoUrl: '/animations/frame2.mp4',
-    fps: 12,
-    durationMs: 2500,
+    fps: 50,
+    durationMs: 28120,
     tags: ['FlipaClip', '2D Frame-by-Frame', 'Animation'],
     createdAt: new Date().toISOString(),
   },
@@ -141,10 +141,11 @@ export async function fetchProjects(): Promise<Project[]> {
 export async function fetchProjectBySlug(slug: string): Promise<Project | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/projects/${slug}`, { next: { revalidate: 60 } });
+    if (res.status === 404) return null;
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
-    return mockProjects.find((p) => p.slug === slug) || mockProjects[0];
+    return mockProjects.find((p) => p.slug === slug) ?? null;
   }
 }
 
@@ -161,10 +162,11 @@ export async function fetchArtworks(): Promise<Artwork[]> {
 export async function fetchArtworkBySlug(slug: string): Promise<Artwork | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/artworks/${slug}`, { next: { revalidate: 60 } });
+    if (res.status === 404) return null;
     if (!res.ok) throw new Error('API fetch failed');
     return await res.json();
   } catch (e) {
-    return mockArtworks.find((a) => a.slug === slug) || mockArtworks[0];
+    return mockArtworks.find((a) => a.slug === slug) ?? null;
   }
 }
 
