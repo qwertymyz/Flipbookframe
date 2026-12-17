@@ -20,11 +20,20 @@ const mockAnimations = [
     tags: ['FlipaClip', 'Animation', 'Frame-by-Frame'],
     createdAt: new Date().toISOString(),
   },
+  {
+    id: 'anim-3',
+    title: 'Frame Loop 2',
+    videoUrl: '/animations/frame2.mp4',
+    fps: 12,
+    durationMs: 2500,
+    tags: ['FlipaClip', '2D Frame-by-Frame', 'Animation'],
+    createdAt: new Date().toISOString(),
+  },
 ];
 
 @Injectable()
 export class AnimationsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   async findAll() {
     if (this.prisma.isConnected && this.prisma.animationLoop) {

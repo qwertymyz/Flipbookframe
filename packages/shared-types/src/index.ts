@@ -4,6 +4,7 @@ export interface Project {
   slug: string;
   summary: string;
   description?: string;
+  imageUrl?: string;
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
