@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     if (formSubmitRes.ok) {
       return NextResponse.json({
         success: true,
-        message: 'Your message has been sent directly to irfanazhat@gmail.com!',
+        message: 'Your message has been sent',
       });
     }
 

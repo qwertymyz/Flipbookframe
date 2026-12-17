@@ -18,7 +18,7 @@ export default function ContactForm() {
       const res = await sendContactMessage(formData);
       if (res.success) {
         setStatus("success");
-        setStatusMsg(res.message || "Message sent directly to irfanazhat@gmail.com!");
+        setStatusMsg(res.message || "Message sent!");
         setFormData({ name: "", email: "", message: "" });
       } else {
         setStatus("error");
@@ -116,10 +116,10 @@ export default function ContactForm() {
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-neutral-950 transition-colors hover:bg-amber-400 disabled:opacity-50 shadow-md"
         >
           {status === "submitting" ? (
-            "Sending to irfanazhat@gmail.com..."
+            "Sending..."
           ) : (
             <>
-              Send Message to irfanazhat@gmail.com
+              Send Message
               <Send size={16} />
             </>
           )}
