@@ -2,6 +2,14 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
+// Muat apps/api/.env saat API berjalan (Nest tidak melakukannya otomatis).
+// Dilewati kalau file tidak ada atau Node terlalu lama.
+try {
+  process.loadEnvFile();
+} catch {
+  // tidak ada .env: pakai variabel environment yang sudah ada
+}
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const corsOrigin = process.env.CORS_ORIGIN

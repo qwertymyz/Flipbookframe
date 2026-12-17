@@ -70,7 +70,7 @@ export default function Hero() {
               <div className="flex items-center justify-between border-b border-neutral-200/80 bg-neutral-50/90 px-4 py-2.5 font-mono text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950/80 dark:text-neutral-400">
                 <span className="flex items-center gap-2 font-medium">
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  PREVIEW // MICHAELPAUL.MP4
+                  PREVIEW // ORIGINALCHARACTER.MP4
                 </span>
                 <span>12 FPS · LOOP</span>
               </div>
@@ -78,7 +78,7 @@ export default function Hero() {
               {/* Animation canvas */}
               <div className="relative aspect-square bg-neutral-950 p-2">
                 <video
-                  src="/animations/michaelpaul.mp4"
+                  src="/animations/originalcharacter.mp4"
                   autoPlay
                   loop
                   muted

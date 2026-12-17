@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -9,60 +11,78 @@ export async function POST(request: Request) {
 
     if (!name || !email || !message) {
       return NextResponse.json(
-        { success: false, message: 'Name, email, and message are required.' },
-        { status: 400 }
+        { success: false, message: 'Nama, email, dan pesan wajib diisi.' },
+        { status: 400 },
       );
     }
-
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (apiBaseUrl) {
-      try {
-        const apiRes = await fetch(`${apiBaseUrl}/contact`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, message }),
-        });
-        if (apiRes.ok) {
-          const data = await apiRes.json();
-          return NextResponse.json(data);
-        }
-      } catch {
-        // Fallback to FormSubmit if NestJS API is unreachable
-      }
+    if (!EMAIL_RE.test(email)) {
+      return NextResponse.json({ success: false, message: 'Format email tidak valid.' }, { status: 400 });
+    }
+    if (message.length < 10) {
+      return NextResponse.json({ success: false, message: 'Pesan minimal 10 karakter.' }, { status: 400 });
     }
 
-    const targetEmail = process.env.CONTACT_EMAIL || 'irfanazhat@gmail.com';
-    const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        _subject: `New Portfolio Contact Message from ${name}`,
-        _captcha: 'false',
-      }),
-    });
-
-    if (formSubmitRes.ok) {
-      return NextResponse.json({
-        success: true,
-        message: 'Your message has been sent',
+    // 1. Jalur utama: API NestJS (nodemailer + simpan ke database).
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    try {
+      const apiRes = await fetch(`${apiBaseUrl}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+        signal: AbortSignal.timeout(15000),
       });
+      const data = await apiRes.json().catch(() => null);
+      // Hanya dianggap berhasil kalau API benar-benar melapor success.
+      if (apiRes.ok && data?.success === true) {
+        return NextResponse.json({ success: true, message: data.message });
+      }
+      // 400 = validasi gagal, tidak perlu dicoba lewat jalur lain.
+      if (apiRes.status === 400) {
+        return NextResponse.json(
+          { success: false, message: 'Data tidak valid. Periksa lagi isi form.' },
+          { status: 400 },
+        );
+      }
+    } catch {
+      // API mati/tidak terjangkau: lanjut ke jalur cadangan.
     }
 
-    const errData = await formSubmitRes.json().catch(() => ({}));
+    // 2. Jalur cadangan: FormSubmit (perlu aktivasi sekali lewat email, lihat README).
+    const targetEmail = process.env.CONTACT_EMAIL || 'irfanazhat@gmail.com';
+    let fsOk = false;
+    try {
+      const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: `New Portfolio Contact Message from ${name}`,
+          _captcha: 'false',
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const fsData = await formSubmitRes.json().catch(() => ({}));
+      // FormSubmit membalas success sebagai string "true"/"false".
+      fsOk = formSubmitRes.ok && (fsData?.success === true || fsData?.success === 'true');
+    } catch {
+      fsOk = false;
+    }
+
+    if (fsOk) {
+      return NextResponse.json({ success: true, message: 'Pesan terkirim! Terima kasih.' });
+    }
+
     return NextResponse.json(
-      { success: false, message: errData.message || 'Failed to send message.' },
-      { status: 400 }
+      { success: false, message: 'Pesan belum bisa dikirim saat ini. Silakan coba lagi nanti atau kirim langsung lewat email.' },
+      { status: 502 },
     );
-  } catch (error) {
+  } catch {
     return NextResponse.json(
-      { success: false, message: 'An error occurred while sending your message.' },
-      { status: 500 }
+      { success: false, message: 'Terjadi kesalahan saat mengirim pesan.' },
+      { status: 500 },
     );
   }
 }
