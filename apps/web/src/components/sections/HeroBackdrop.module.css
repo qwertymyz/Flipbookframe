@@ -1,0 +1,206 @@
+/* Semua gerakan dihitung dari variable --mx / --my (kursor, -1..1) dan --sp (scroll, 0..1)
+   yang diisi HeroBackdrop.tsx pada <section> hero. Tanpa JS, komposisi tampil diam. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: calc(1 - var(--sp, 0) * 1.3);
+  /* Pudarkan tepi supaya menyatu dengan background */
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, #000 55%, transparent 100%);
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at calc(50% + var(--mx, 0) * 38%) calc(50% + var(--my, 0) * 38%),
+    rgba(245, 158, 11, 0.16),
+    transparent 62%
+  );
+}
+:global(.dark) .spotlight {
+  background: radial-gradient(
+    520px circle at calc(50% + var(--mx, 0) * 38%) calc(50% + var(--my, 0) * 38%),
+    rgba(245, 158, 11, 0.14),
+    rgba(6, 182, 212, 0.05) 45%,
+    transparent 66%
+  );
+}
+
+/* Titik-titik grid yang menyala di sekitar kursor */
+.dotsGlow {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(217, 119, 6, 0.95) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    260px circle at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%),
+    #000,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    260px circle at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%),
+    #000,
+    transparent 70%
+  );
+}
+:global(.dark) .dotsGlow {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.95) 1.2px, transparent 1.6px);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  padding: 0 24px; /* sama dengan px-6 pada section Hero */
+}
+.frameInner {
+  position: relative;
+  height: 100%;
+  margin: 0 auto;
+  max-width: 72rem; /* = max-w-6xl */
+}
+@media (min-width: 1280px) {
+  .frameInner { max-width: 80rem; } /* = xl:max-w-7xl */
+}
+/* Skala objek mengikuti lebar layar: lebih kecil di laptop kecil, lebih besar di layar lebar */
+@media (max-width: 1439px) { .layer { scale: 0.85; } }
+@media (min-width: 1600px) { .layer { scale: 1.12; } }
+/* Elemen yang butuh ruang lebih hanya muncul di layar yang cukup lebar */
+@media (max-width: 1599px) { .edge { display: none; } }   /* chip di luar container */
+@media (max-width: 1439px) { .hideMd { display: none; } } /* tumpukan layer di celah antar kolom */
+@media (max-width: 1279px) { .hideLg { display: none; } } /* kartu onion-skin */
+
+.layer {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  will-change: transform;
+  transform: translate(-50%, -50%)
+    translate3d(
+      calc(var(--mx, 0) * var(--d) * -34px),
+      calc(var(--my, 0) * var(--d) * -24px + var(--sp, 0) * var(--d) * -150px),
+      0
+    )
+    rotate(calc(var(--r, 0) * 1deg + var(--sp, 0) * var(--d) * 12deg));
+}
+
+/* --- animasi idle (di elemen dalam, supaya tidak bentrok dengan transform parallax) --- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes play { from { left: 0; } to { left: calc(100% - 2px); } }
+
+.spin { animation: spin 90s linear infinite; }
+.float { animation: bob 6s ease-in-out infinite; }
+
+/* --- cincin --- */
+.ringA, .ringB { stroke: rgba(138, 72, 132, 0.45); stroke-width: 1.2; fill: none; }
+:global(.dark) .ringA, :global(.dark) .ringB { stroke: rgba(148, 163, 184, 0.35); }
+.ringB { stroke-width: 1; }
+
+/* --- layer isometrik --- */
+.isoBase polygon, .isoMid polygon, .isoTop polygon { stroke-width: 1.5; }
+.isoBase text, .isoMid text, .isoTop text {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.isoBase polygon { fill: rgba(6, 182, 212, 0.14); stroke: rgba(8, 145, 178, 0.7); }
+.isoBase text { fill: rgba(8, 145, 178, 0.9); }
+.isoMid polygon { fill: rgba(192, 38, 211, 0.14); stroke: rgba(192, 38, 211, 0.7); }
+.isoMid text { fill: rgba(162, 28, 175, 0.9); }
+.isoTop polygon { fill: rgba(245, 158, 11, 0.18); stroke: rgba(217, 119, 6, 0.85); }
+.isoTop text { fill: rgba(180, 83, 9, 0.95); }
+:global(.dark) .isoBase polygon { fill: rgba(6, 182, 212, 0.12); stroke: rgba(34, 211, 238, 0.65); }
+:global(.dark) .isoBase text { fill: rgba(103, 232, 249, 0.9); }
+:global(.dark) .isoMid polygon { fill: rgba(217, 70, 239, 0.12); stroke: rgba(232, 121, 249, 0.65); }
+:global(.dark) .isoMid text { fill: rgba(240, 171, 252, 0.9); }
+:global(.dark) .isoTop polygon { fill: rgba(245, 158, 11, 0.14); stroke: rgba(251, 191, 36, 0.8); }
+:global(.dark) .isoTop text { fill: rgba(252, 211, 77, 0.95); }
+
+/* --- kartu --- */
+.card {
+  border-radius: 14px;
+  border: 1px solid rgba(138, 72, 132, 0.28);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 14px 40px -18px rgba(79, 43, 76, 0.35);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: #5e3059;
+}
+:global(.dark) .card {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(13, 16, 23, 0.6);
+  box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.7);
+  color: #cbd5e1;
+}
+
+.code { width: 232px; padding: 12px 14px 12px; line-height: 1.7; }
+.code p { margin: 0; white-space: nowrap; }
+.dots { display: flex; gap: 5px; margin-bottom: 8px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(148, 163, 184, 0.5); }
+.dots i:first-child { background: #f43f5e; }
+.dots i:nth-child(2) { background: #f59e0b; }
+.dots i:nth-child(3) { background: #10b981; }
+.kw { color: #c026d3; font-weight: 600; }
+.ok { color: #059669; font-weight: 600; }
+.mut { color: rgba(100, 116, 139, 0.95); }
+:global(.dark) .kw { color: #e879f9; }
+:global(.dark) .ok { color: #34d399; }
+
+.onion { padding: 10px 12px 8px; }
+.arc { stroke: rgba(138, 72, 132, 0.4); stroke-width: 1.2; }
+.ghost { fill: #f59e0b; }
+:global(.dark) .arc { stroke: rgba(148, 163, 184, 0.35); }
+
+.timeline { width: 220px; padding: 12px 14px 9px; }
+.ticks { position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: 26px; }
+.ticks span { width: 1px; height: 9px; background: rgba(100, 116, 139, 0.6); }
+.ticks span.tickMajor { height: 17px; background: rgba(217, 119, 6, 0.9); }
+.playhead {
+  position: absolute; top: -3px; bottom: 0; left: 0; width: 2px;
+  background: #f43f5e; border-radius: 2px;
+  animation: play 2.4s steps(12) infinite;
+}
+
+.tag { display: block; margin-top: 6px; font-size: 10px; letter-spacing: 0.06em; opacity: 0.75; text-transform: uppercase; }
+
+.chip {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  background: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  color: #92400e;
+  white-space: nowrap;
+}
+:global(.dark) .chip {
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(13, 16, 23, 0.6);
+  color: #fcd34d;
+}
+
+/* Layar kecil: hanya cincin + tumpukan layer, supaya teks tetap terbaca */
+@media (max-width: 767px) {
+  .hideSm { display: none; }
+}
+
+/* Tilt 3D untuk bingkai lightbox di kolom kanan Hero */
+.tilt {
+  transform: perspective(1100px)
+    rotateY(calc(var(--mx, 0) * -7deg))
+    rotateX(calc(var(--my, 0) * 5deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin, .float, .playhead { animation: none; }
+  .layer, .tilt { will-change: auto; }
+}

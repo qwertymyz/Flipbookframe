@@ -4,7 +4,7 @@ import { Heart } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="border-t border-neutral-200/20 bg-white/50 backdrop-blur transition-colors dark:border-neutral-800/30 dark:bg-neutral-950/50">
-      <div className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mx-auto max-w-6xl xl:max-w-7xl px-6 py-12">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div>
             <Link

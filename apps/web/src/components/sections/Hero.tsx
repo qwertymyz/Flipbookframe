@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { ArrowRight, Film, Crosshair } from "lucide-react";
+import HeroBackdrop from "./HeroBackdrop";
+import styles from "./HeroBackdrop.module.css";
 
 export default function Hero() {
   return (
     <section className="relative flex min-h-[85vh] items-center overflow-hidden px-6 py-16 transition-colors duration-500">
-      <div className="hero-enter relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-2">
+      <HeroBackdrop />
+      <div className="hero-enter relative z-10 mx-auto grid w-full max-w-6xl xl:max-w-7xl items-center gap-14 lg:grid-cols-2">
         <div>
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             Developer &amp; 2D Animator
             <Crosshair size={14} className="text-amber-500" />
           </span>
 
-          <h1 className="font-display mt-5 text-5xl font-bold leading-[1.08] tracking-tight text-neutral-900 dark:text-white md:text-6xl">
+          <h1 className="font-display mt-5 text-5xl font-bold leading-[1.08] tracking-tight text-neutral-900 dark:text-white md:text-6xl xl:text-7xl">
             I build systems.
             <br />
             <span className="bg-gradient-to-r from-fuchsia-600 via-amber-500 to-cyan-600 bg-clip-text text-transparent dark:from-fuchsia-400 dark:via-amber-400 dark:to-cyan-400">
@@ -58,7 +61,7 @@ export default function Hero() {
 
         {/* Animator's Lightbox Frame */}
         <div className="relative flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-md">
+          <div className={`relative w-full max-w-md xl:max-w-lg ${styles.tilt}`}>
             {/* Corner registration marks */}
             <span aria-hidden="true" className="pointer-events-none absolute -top-4 -left-4 font-mono text-xs text-neutral-400/70 dark:text-neutral-600">+</span>
             <span aria-hidden="true" className="pointer-events-none absolute -top-4 -right-4 font-mono text-xs text-neutral-400/70 dark:text-neutral-600">+</span>
@@ -72,7 +75,7 @@ export default function Hero() {
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   PREVIEW // ORIGINALCHARACTER.MP4
                 </span>
-                <span>12 FPS · LOOP</span>
+                <span>50 FPS · LOOP</span>
               </div>
 
               {/* Animation canvas */}

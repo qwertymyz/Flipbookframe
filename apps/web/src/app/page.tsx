@@ -16,7 +16,7 @@ export default async function Home() {
       <Hero />
 
       {/* Featured Projects Section */}
-      <section id="projects" className="mx-auto max-w-6xl px-6 py-20 border-t border-neutral-100 dark:border-neutral-900">
+      <section id="projects" className="mx-auto max-w-6xl xl:max-w-7xl px-6 py-20 border-t border-neutral-100 dark:border-neutral-900">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">
@@ -46,7 +46,7 @@ export default async function Home() {
 
       {/* Interactive Frame Showcase */}
       <section id="art" className="bg-neutral-50 px-6 py-20 dark:bg-neutral-900/50 border-t border-b border-neutral-200/60 dark:border-neutral-800">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl xl:max-w-7xl">
           <div className="mb-10 text-center">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">
               <Palette size={16} /> Digital Frame
@@ -68,7 +68,7 @@ export default async function Home() {
       </section>
 
       {/* FlipaClip Flipbook Animation Section */}
-      <section id="animation" className="mx-auto max-w-6xl px-6 py-20">
+      <section id="animation" className="mx-auto max-w-6xl xl:max-w-7xl px-6 py-20">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">

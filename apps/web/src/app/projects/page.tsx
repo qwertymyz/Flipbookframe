@@ -11,7 +11,7 @@ export default async function ProjectsPage() {
   const projects = await fetchProjects();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl xl:max-w-7xl px-6 py-16">
       <div className="mb-12">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">
           <Code2 size={16} /> Portfolio

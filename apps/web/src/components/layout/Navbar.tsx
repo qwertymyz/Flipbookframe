@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     // The header is just a transparent, sticky wrapper; the floating pill is the <nav>.
     <header className="pointer-events-none sticky top-0 z-50 px-4 pt-4">
-      <nav className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-full border border-neutral-200 bg-white/85 px-6 py-3 shadow-lg shadow-neutral-900/5 backdrop-blur-md transition-colors md:px-10 dark:border-neutral-800 dark:bg-neutral-950/85 dark:shadow-black/30">
+      <nav className="pointer-events-auto mx-auto flex max-w-6xl xl:max-w-7xl items-center justify-between rounded-full border border-neutral-200 bg-white/85 px-6 py-3 shadow-lg shadow-neutral-900/5 backdrop-blur-md transition-colors md:px-10 dark:border-neutral-800 dark:bg-neutral-950/85 dark:shadow-black/30">
         <Link href="/" className="font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
           Flipbook<span className="text-amber-500">&amp;</span>Frame
         </Link>
@@ -78,7 +78,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul className="pointer-events-auto absolute inset-x-4 top-full mt-2 mx-auto flex max-w-6xl flex-col gap-1 rounded-3xl border border-neutral-200 bg-white/95 p-3 shadow-lg shadow-neutral-900/5 backdrop-blur-md md:hidden dark:border-neutral-800 dark:bg-neutral-950/95 dark:shadow-black/30">
+        <ul className="pointer-events-auto absolute inset-x-4 top-full mt-2 mx-auto flex max-w-6xl xl:max-w-7xl flex-col gap-1 rounded-3xl border border-neutral-200 bg-white/95 p-3 shadow-lg shadow-neutral-900/5 backdrop-blur-md md:hidden dark:border-neutral-800 dark:bg-neutral-950/95 dark:shadow-black/30">
           {links.map((l) => {
             const active = isActive(l.href);
             return (
