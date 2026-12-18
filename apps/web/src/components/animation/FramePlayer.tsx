@@ -47,12 +47,45 @@ export default function FramePlayer({
     }
   };
 
-  const handleFullscreen = () => {
-    if (videoRef.current) {
-      if (videoRef.current.requestFullscreen) {
-        videoRef.current.requestFullscreen();
+  // Fullscreen lintas browser: standar, prefix WebKit (Safari/Chrome lama), dan iPhone Safari
+  // yang hanya punya video.webkitEnterFullscreen().
+  const handleFullscreen = async () => {
+    const v = videoRef.current as
+      | (HTMLVideoElement & {
+          webkitRequestFullscreen?: () => void;
+          webkitEnterFullscreen?: () => void;
+        })
+      | null;
+    if (!v) return;
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => void;
+    };
+    try {
+      if (document.fullscreenElement || doc.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else doc.webkitExitFullscreen?.();
+        return;
+      }
+      if (v.requestFullscreen) await v.requestFullscreen();
+      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    } catch {
+      // Beberapa browser mobile menolak requestFullscreen pada <video>; coba jalur iPhone.
+      try {
+        v.webkitEnterFullscreen?.();
+      } catch {
+        /* tidak didukung: kontrol bawaan video tetap punya tombol fullscreen */
       }
     }
+  };
+
+  // Cadangan kalau atribut loop gagal: mulai lagi dari awal
+  const handleEnded = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
   };
 
   return (
@@ -88,7 +121,8 @@ export default function FramePlayer({
           controls
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
-          className="h-full w-full object-cover"
+          onEnded={handleEnded}
+          className="h-full w-full object-cover [&:fullscreen]:object-contain"
         />
 
         <div className="absolute top-4 right-4 rounded-lg bg-neutral-950/80 px-3 py-1 text-xs font-mono text-amber-400 backdrop-blur border border-neutral-800 pointer-events-none">

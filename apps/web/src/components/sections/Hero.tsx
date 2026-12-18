@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Film, Crosshair } from "lucide-react";
 import HeroBackdrop from "./HeroBackdrop";
+import LoopVideo from "@/components/ui/LoopVideo";
 import styles from "./HeroBackdrop.module.css";
 
 export default function Hero() {
@@ -80,12 +81,8 @@ export default function Hero() {
 
               {/* Animation canvas */}
               <div className="relative aspect-square bg-neutral-950 p-2">
-                <video
+                <LoopVideo
                   src="/animations/originalcharacter.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
                   className="h-full w-full rounded-xl object-cover"
                 />
               </div>
