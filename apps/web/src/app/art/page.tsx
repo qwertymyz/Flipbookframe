@@ -1,8 +1,7 @@
-import LayerToggleViewer from "@/components/gallery/LayerToggleViewer";
-import FramePlayer from "@/components/animation/FramePlayer";
+import FilmStrip from "@/components/animation/FilmStrip";
+import HorizontalGallery from "@/components/gallery/HorizontalGallery";
 import { fetchArtworks, fetchAnimations } from "@/lib/api";
 import { Palette, Film } from "lucide-react";
-import Link from "next/link";
 
 export const metadata = {
   title: "Art & Animation | The Digital Flipbook & Frame",
@@ -14,8 +13,8 @@ export default async function ArtPage() {
   const animations = await fetchAnimations();
 
   return (
-    <div className="mx-auto max-w-6xl xl:max-w-7xl px-6 py-16">
-      <div className="mb-12">
+    <div>
+      <div className="mx-auto max-w-6xl xl:max-w-7xl px-6 pt-16 pb-12">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-500">
           <Palette size={16} /> Digital Art &amp; Motion
         </span>
@@ -27,46 +26,24 @@ export default async function ArtPage() {
         </p>
       </div>
 
-      <section className="mb-20">
-        <div className="mb-6 flex items-center gap-2">
-          <Film className="text-amber-500" size={24} />
-          <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white">
-            Animation Loops
-          </h2>
+      {/* Animasi: film strip */}
+      <section className="mx-auto max-w-6xl xl:max-w-7xl px-6 pb-10">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Film className="text-amber-500" size={24} />
+            <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white">
+              Animation Reel
+            </h2>
+          </div>
+          <p className="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+            {String(animations.length).padStart(2, "0")} loops · hover untuk memutar · klik untuk membuka
+          </p>
         </div>
-
-        <div className="grid gap-8 lg:grid-cols-2">
-          {animations.map((anim) => (
-            <FramePlayer key={anim.id} animation={anim} />
-          ))}
-        </div>
+        <FilmStrip animations={animations} />
       </section>
 
-      {/* MediBang Artworks Section */}
-      <section>
-        <div className="mb-6 flex items-center gap-2">
-          <Palette className="text-amber-500" size={24} />
-          <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white">
-            Layer Anatomy Viewers
-          </h2>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-2">
-          {artworks.map((art) => (
-            <div key={art.id} className="space-y-4">
-              <div className="flex items-center justify-between">
-                <Link
-                  href={`/art/${art.slug}`}
-                  className="font-display text-xl font-bold text-neutral-900 dark:text-white hover:text-amber-500 transition-colors"
-                >
-                  {art.title} &rarr;
-                </Link>
-              </div>
-              <LayerToggleViewer title={art.title} imageUrl={art.imageUrl} layers={art.layers} />
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Drawings: galeri horizontal (full-bleed, di luar container) */}
+      <HorizontalGallery artworks={artworks} />
     </div>
   );
 }

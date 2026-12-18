@@ -1,0 +1,92 @@
+/* Mode dasar (HP, tablet, reduced-motion): galeri biasa yang digeser ke samping.
+   Mode pin (layar >=1024px): stage menempel di layar dan track bergeser ke kiri
+   mengikuti scroll vertikal. Tinggi section diatur HorizontalGallery.tsx. */
+
+.stage {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 24px 0 56px;
+  scrollbar-width: none;
+}
+.stage::-webkit-scrollbar { display: none; }
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  width: max-content;
+  /* sejajar dengan container halaman (max-w-6xl / xl:max-w-7xl + px-6) */
+  padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+}
+@media (min-width: 1280px) {
+  .track { padding-inline: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)); }
+}
+
+.panel { flex: none; scroll-snap-align: center; }
+
+.intro, .outro { width: min(78vw, 460px); }
+
+.img {
+  display: block;
+  height: 44vh;
+  width: auto;
+  max-width: none;
+  border-radius: 18px;
+  border: 1px solid rgba(138, 72, 132, 0.25);
+  background: rgba(13, 16, 23, 0.4);
+  box-shadow: 0 24px 60px -28px rgba(49, 21, 47, 0.55);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.btn:hover .img,
+.btn:focus-visible .img {
+  transform: scale(1.03);
+  box-shadow: 0 34px 80px -30px rgba(245, 158, 11, 0.45);
+}
+.btn { display: block; cursor: zoom-in; border-radius: 18px; outline-offset: 6px; }
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    scroll-snap-type: none;
+    padding: 104px 0 80px;
+    display: flex;
+    align-items: center;
+  }
+  .track { will-change: transform; }
+  .img { height: 52vh; }
+  .h0 { height: 58vh; }
+  .h1 { height: 44vh; }
+  .h2 { height: 52vh; }
+  .up { transform: translateY(-5vh); }
+  .down { transform: translateY(6vh); }
+  .cursor { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img { transition: none; }
+  .btn:hover .img, .btn:focus-visible .img { transform: none; }
+}
+
+/* Penunjuk progres (hanya mode pin) */
+.hud { display: none; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hud {
+    display: flex;
+    position: absolute;
+    left: 0; right: 0; bottom: 28px;
+    align-items: center; gap: 16px;
+    padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  }
+}
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  .hud { padding-inline: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)); }
+}
+.bar { position: relative; height: 2px; flex: 1; background: rgba(148, 163, 184, 0.3); border-radius: 2px; overflow: hidden; }
+.fill { position: absolute; inset: 0; background: #f59e0b; transform-origin: left center; transform: scaleX(0); }

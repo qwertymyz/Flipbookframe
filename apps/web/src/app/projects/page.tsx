@@ -1,4 +1,4 @@
-import ProjectCard from "@/components/ui/ProjectCard";
+import ProjectList from "@/components/ui/ProjectList";
 import { fetchProjects } from "@/lib/api";
 import { Code2 } from "lucide-react";
 
@@ -24,11 +24,7 @@ export default async function ProjectsPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      <ProjectList projects={projects} />
     </div>
   );
 }
